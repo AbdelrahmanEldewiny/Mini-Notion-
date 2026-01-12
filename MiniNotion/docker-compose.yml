@@ -1,0 +1,21 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: mini-notion-redis
+    ports:
+      - "6379:6379"
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: mini-notion-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: notion
+      POSTGRES_PASSWORD: notion
+      POSTGRES_DB: mininotion
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
